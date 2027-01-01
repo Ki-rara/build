@@ -1,10 +1,10 @@
 # DaWei AI M5 (RK3588S, 8GB LPDDR4X, eMMC + microSD)
-# OEM 定制盒型：板上标签 M5_rk3588s_v21 / FS02402，原厂 compatible rk3588s-m5dw-lp4x-v20
-# 适配记录见 Ki-rara/actions 仓库 boards/dawei-ai-m5.yml
+# OEM 瀹氬埗鐩掑瀷锛氭澘涓婃爣绛?M5_rk3588s_v21 / FS02402锛屽師鍘?compatible rk3588s-m5dw-lp4x-v20
+# 閫傞厤璁板綍瑙?Ki-rara/actions 浠撳簱 boards/dawei-ai-m5.yml
 #
-# 特性：HDMI+DP 显示、GMAC 千兆、USB WiFi(RTW)、UART9 蓝牙、es8388 音频、
-#       rknpu/rkmpp/mali(vendor) BSP 全量；loader 按键(saradc ch1)按住上电进 rockusb
-# 串口：uart2/ttyFIQ0 1500000（板上未引出，仅供/loader 输出观察）
+# 鐗规€э細HDMI+DP 鏄剧ず銆丟MAC 鍗冨厗銆乁SB WiFi(RTW)銆乁ART9 钃濈墮銆乪s8388 闊抽銆?
+#       rknpu/rkmpp/mali(vendor) BSP 鍏ㄩ噺锛沴oader 鎸夐敭(saradc ch1)鎸変綇涓婄數杩?rockusb
+# 涓插彛锛歶art2/ttyFIQ0 1500000锛堟澘涓婃湭寮曞嚭锛屼粎渚?loader 杈撳嚭瑙傚療锛?
 
 BOARDFAMILY="rk35xx"
 BOARD_NAME="dawei ai m5"
@@ -12,18 +12,18 @@ BOARD_VENDOR="dawei"
 BOARD_MAINTAINER="Ki-rara"
 INTRODUCED="2026"
 
-# 板支持的内核分支（框架 config-prepare 校验必填；本板仅 vendor=6.1 rkr7.2）
+# 鏉挎敮鎸佺殑鍐呮牳鍒嗘敮锛堟鏋?config-prepare 鏍￠獙蹇呭～锛涙湰鏉夸粎 vendor=6.1 rkr7.2锛?
 KERNEL_TARGET="vendor"
 
-# ccache 编译缓存（须在 board 级声明：框架 docker run 的 env 白名单不转发
-# ENABLE_EXTENSIONS，宿主 env 前缀传法容器内失效——官方 board 同款先例 kickpi；
-# CCACHE_DIR 由框架自动指向挂载目录 cache/ccache，供 CI actions/cache 持久化）
+# ccache 缂栬瘧缂撳瓨锛堥』鍦?board 绾у０鏄庯細妗嗘灦 docker run 鐨?env 鐧藉悕鍗曚笉杞彂
+# ENABLE_EXTENSIONS锛屽涓?env 鍓嶇紑浼犳硶瀹瑰櫒鍐呭け鏁堚€斺€斿畼鏂?board 鍚屾鍏堜緥 kickpi锛?
+# CCACHE_DIR 鐢辨鏋惰嚜鍔ㄦ寚鍚戞寕杞界洰褰?cache/ccache锛屼緵 CI actions/cache 鎸佷箙鍖栵級
 ENABLE_EXTENSIONS="ccache"
 
-# --- 内核/U-Boot：走个人 fork 的适配分支，不侵入上游 ---
-# 注意：family(rk35xx.conf/rockchip_vendor_common.inc) 在 board 之后加载且会
-# 无条件覆盖 KERNELSOURCE/KERNELBRANCH/BOOTSOURCE/BOOTBRANCH，
-# 故必须放在 post_family_config hook 里才能真正生效（框架官方机制）
+# --- 鍐呮牳/U-Boot锛氳蛋涓汉 fork 鐨勯€傞厤鍒嗘敮锛屼笉渚靛叆涓婃父 ---
+# 娉ㄦ剰锛歠amily(rk35xx.conf/rockchip_vendor_common.inc) 鍦?board 涔嬪悗鍔犺浇涓斾細
+# 鏃犳潯浠惰鐩?KERNELSOURCE/KERNELBRANCH/BOOTSOURCE/BOOTBRANCH锛?
+# 鏁呭繀椤绘斁鍦?post_family_config hook 閲屾墠鑳界湡姝ｇ敓鏁堬紙妗嗘灦瀹樻柟鏈哄埗锛?
 function post_family_config__use_forked_kernel_and_uboot() {
 	declare -g KERNELSOURCE="https://github.com/Ki-rara/linux-rockchip.git"
 	declare -g KERNELBRANCH="branch:rk-6.1-rkr7.2-m5"
@@ -31,9 +31,9 @@ function post_family_config__use_forked_kernel_and_uboot() {
 	declare -g BOOTBRANCH="branch:m5-adapt-v2024.10"
 }
 
-# BOOT_SOC 显式声明（BOOTCONFIG 名不含 rk<数字>，无法自动推导；
-# 缺失会导致 BOOT_SCENARIO 匹配不到 rk3588 case → DDR/BL31 blob 与
-# u-boot 打包路径全错）；BOOT_SCENARIO 与框架 rk3588 vendor 默认一致
+# BOOT_SOC 鏄惧紡澹版槑锛圔OOTCONFIG 鍚嶄笉鍚?rk<鏁板瓧>锛屾棤娉曡嚜鍔ㄦ帹瀵硷紱
+# 缂哄け浼氬鑷?BOOT_SCENARIO 鍖归厤涓嶅埌 rk3588 case 鈫?DDR/BL31 blob 涓?
+# u-boot 鎵撳寘璺緞鍏ㄩ敊锛夛紱BOOT_SCENARIO 涓庢鏋?rk3588 vendor 榛樿涓€鑷?
 BOOT_SOC="rk3588"
 BOOT_SCENARIO="spl-blobs"
 
@@ -42,26 +42,32 @@ BOOT_FDT_FILE="rockchip/rk3588s-dawei-ai-m5.dtb"
 
 SERIALCON="ttyFIQ0"
 
-# --- 分区布局：双分区（独立 /boot 512MB ext4 + 根分区 ext4，不用 btrfs）---
-BOOTSIZE=512
-BOOTFS=ext4
-ROOTFS_TYPE=ext4
+# --- 鍒嗗尯甯冨眬锛欸PT 鍙屽垎鍖猴紙鐙珛 /boot fat + 鏍瑰垎鍖?ext4锛?--
+# R20 淇锛氬師 BOOTFS 鍙橀噺鍚嶄笉瀛樺湪锛堟鏋舵纭彉閲忎负 BOOTFS_TYPE锛夛紝BOOTFS_TYPE 鐣欑┖
+# 鍗虫鏋?鍗?ext4 鍒嗗尯"榛樿鈥斺€斾笂鐗堥暅鍍忓崟鍒嗗尯鏍瑰洜锛坧artitioning.sh锛欱OOTSIZE鈮? 涓?
+# BOOTFS_TYPE 闈炵┖鎵嶅缓鐙珛 /boot锛夈€俧at 涓庡畼鏂?rock-3c.csc 鏍蜂緥涓€鑷达紝Windows 涓?
+# /boot 鍒嗗尯鐩存帴鍙鍙紪杈?armbianEnv.txt锛堣皟璇曟湡鍙嬪ソ锛夛紱BOOTSIZE 鐪佺暐鍙栨鏋堕粯璁?
+# 1024MiB锛坅rm64 鍙屽唴鏍稿崌绾т綑閲忥級锛汷FFSET=16 鐢?rk35xx family 璁剧疆锛屽垎鍖鸿捣鐐归伩寮€
+# 瑁稿尯 idbloader/u-boot.itb锛孏PT 琛ㄩ」鍖?LBA1-33)涓?idbloader(LBA64)涓嶅啿绐侊紱
+# armbianEnv rootdev=UUID銆乫stab /boot 鎸傝浇銆乥oot.scr 缂栬瘧鍧囩敱妗嗘灦鑷姩瀹屾垚
+IMAGE_PARTITION_TABLE="gpt"
+BOOTFS_TYPE="fat"
+ROOTFS_TYPE="ext4"
 
 # LPDDR4X 8GB + eMMC(8bit HS400es) + microSD
-FIXED_IMAGE_SIZE="" # 使用默认（eMMC 根分区自动扩展）
-
-# 镜像内只保留本板 DTB（vendor 树全量 dtb 裁剪）：
-# 由 userpatches/customize-image.sh 在 chroot 阶段执行裁剪
+FIXED_IMAGE_SIZE="" # 浣跨敤榛樿锛堟牴鍒嗗尯棣栧惎鑷姩鎵╁锛?
+# 闀滃儚鍐呭彧淇濈暀鏈澘 DTB锛坴endor 鏍戝叏閲?dtb 瑁佸壀锛夛細
+# 鐢?userpatches/customize-image.sh 鍦?chroot 闃舵鎵ц瑁佸壀
 #
-# 内核/头文件/DTB 的 deb 包（linux-image/linux-headers/linux-dtb-*-rk35xx-vendor）
-# 由 Armbian 框架默认产出至 output/debs/，build-armbian workflow 会一并发版
+# 鍐呮牳/澶存枃浠?DTB 鐨?deb 鍖咃紙linux-image/linux-headers/linux-dtb-*-rk35xx-vendor锛?
+# 鐢?Armbian 妗嗘灦榛樿浜у嚭鑷?output/debs/锛宐uild-armbian workflow 浼氫竴骞跺彂鐗?
 
-# --- 内核编译瘦身（R10）：砍掉板上不存在且无法加装的模块（449 个，占 =m 总量 24%）---
-# 保留：全部 USB 外接兼容（UVC/网卡/存储）、文件系统、BTF、rockchip 平台驱动、无线全家
-# 机制：armbian custom_kernel_config hook（opts_n 由框架 merge_config 落到 .config）
+# --- 鍐呮牳缂栬瘧鐦﹁韩锛圧10锛夛細鐮嶆帀鏉夸笂涓嶅瓨鍦ㄤ笖鏃犳硶鍔犺鐨勬ā鍧楋紙449 涓紝鍗?=m 鎬婚噺 24%锛?--
+# 淇濈暀锛氬叏閮?USB 澶栨帴鍏煎锛圲VC/缃戝崱/瀛樺偍锛夈€佹枃浠剁郴缁熴€丅TF銆乺ockchip 骞冲彴椹卞姩銆佹棤绾垮叏瀹?
+# 鏈哄埗锛歛rmbian custom_kernel_config hook锛坥pts_n 鐢辨鏋?merge_config 钀藉埌 .config锛?
 function custom_kernel_config__dawei_ai_m5_prune() {
 	opts_n+=(
-		# 显示面板驱动：M5 仅 HDMI/DP 输出（dw_hdmi/DP 驱动独立），无任何面板接口
+		# 鏄剧ず闈㈡澘椹卞姩锛歁5 浠?HDMI/DP 杈撳嚭锛坉w_hdmi/DP 椹卞姩鐙珛锛夛紝鏃犱换浣曢潰鏉挎帴鍙?
 		CONFIG_DRM_PANEL_ABT_Y030XX067A
 		CONFIG_DRM_PANEL_ASUS_Z00T_TM5P5_NT35596
 		CONFIG_DRM_PANEL_BOE_BF060Y8M_AJ0
@@ -120,7 +126,7 @@ function custom_kernel_config__dawei_ai_m5_prune() {
 		CONFIG_DRM_PANEL_VISIONOX_RM69299
 		CONFIG_DRM_PANEL_WIDECHIPS_WS2401
 		CONFIG_DRM_PANEL_XINPENG_XPP055C272
-		# 背光芯片驱动：M5 无背光设备
+		# 鑳屽厜鑺墖椹卞姩锛歁5 鏃犺儗鍏夎澶?
 		CONFIG_BACKLIGHT_KTD253
 		CONFIG_BACKLIGHT_QCOM_WLED
 		CONFIG_BACKLIGHT_ADP8860
@@ -133,7 +139,7 @@ function custom_kernel_config__dawei_ai_m5_prune() {
 		CONFIG_BACKLIGHT_BD6107
 		CONFIG_BACKLIGHT_ARCXCNN
 		CONFIG_BACKLIGHT_LED
-		# V4L2 摄像头/采集芯片：M5 无 MIPI 摄像头接口（UVC USB 摄像头不受影响，符号不含 VIDEO_ 前缀）
+		# V4L2 鎽勫儚澶?閲囬泦鑺墖锛歁5 鏃?MIPI 鎽勫儚澶存帴鍙ｏ紙UVC USB 鎽勫儚澶翠笉鍙楀奖鍝嶏紝绗﹀彿涓嶅惈 VIDEO_ 鍓嶇紑锛?
 		CONFIG_VIDEO_GO7007
 		CONFIG_VIDEO_HDPVR
 		CONFIG_VIDEO_STK1160_COMMON
@@ -338,7 +344,7 @@ function custom_kernel_config__dawei_ai_m5_prune() {
 		CONFIG_VIDEO_ST_MIPID02
 		CONFIG_VIDEO_THS7303
 		CONFIG_VIDEO_GS1662
-		# 第三方温控/传感器芯片：M5 用 rockchip 内部温控 + saradc
+		# 绗笁鏂规俯鎺?浼犳劅鍣ㄨ姱鐗囷細M5 鐢?rockchip 鍐呴儴娓╂帶 + saradc
 		CONFIG_SENSORS_AD7314
 		CONFIG_SENSORS_AD7414
 		CONFIG_SENSORS_AD7418
@@ -480,12 +486,12 @@ function custom_kernel_config__dawei_ai_m5_prune() {
 		CONFIG_SENSORS_HMC5843_SPI
 		CONFIG_SENSORS_RM3100_I2C
 		CONFIG_SENSORS_RM3100_SPI
-		# IIO 第三方芯片：保留 rockchip/saradc 与通用框架
+		# IIO 绗笁鏂硅姱鐗囷細淇濈暀 rockchip/saradc 涓庨€氱敤妗嗘灦
 		CONFIG_IIO_ST_ACCEL_3AXIS
 		CONFIG_IIO_ST_GYRO_3AXIS
 		CONFIG_IIO_ST_MAGN_3AXIS
 		CONFIG_IIO_ST_PRESS
-		# CAN 总线控制器：M5 无 CAN
+		# CAN 鎬荤嚎鎺у埗鍣細M5 鏃?CAN
 		CONFIG_CAN_VCAN
 		CONFIG_CAN_GRCAN
 		CONFIG_CAN_SLCAN
