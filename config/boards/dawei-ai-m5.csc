@@ -10,13 +10,23 @@ BOARDFAMILY="rk35xx"
 BOARD_NAME="dawei ai m5"
 BOARD_MAINTAINER="Ki-rara"
 
-# --- 内核：vendor 6.1（走个人 fork 的适配分支，不侵入上游）---
-KERNELSOURCE="https://github.com/Ki-rara/linux-rockchip.git"
-KERNELBRANCH="branch:rk-6.1-rkr7.2-m5"
+# --- 内核/U-Boot：走个人 fork 的适配分支，不侵入上游 ---
+# 注意：family(rk35xx.conf/rockchip_vendor_common.inc) 在 board 之后加载且会
+# 无条件覆盖 KERNELSOURCE/KERNELBRANCH/BOOTSOURCE/BOOTBRANCH，
+# 故必须放在 post_family_config hook 里才能真正生效（框架官方机制）
+function post_family_config__use_forked_kernel_and_uboot() {
+	declare -g KERNELSOURCE="https://github.com/Ki-rara/linux-rockchip.git"
+	declare -g KERNELBRANCH="branch:rk-6.1-rkr7.2-m5"
+	declare -g BOOTSOURCE="https://github.com/Ki-rara/u-boot.git"
+	declare -g BOOTBRANCH="branch:m5-adapt-v2024.10"
+}
 
-# --- U-Boot：rk35xx 家族指定的 Radxa 2024.10（走个人 fork 的适配分支）---
-BOOTSOURCE="https://github.com/Ki-rara/u-boot.git"
-BOOTBRANCH="branch:m5-adapt-v2024.10"
+# BOOT_SOC 显式声明（BOOTCONFIG 名不含 rk<数字>，无法自动推导；
+# 缺失会导致 BOOT_SCENARIO 匹配不到 rk3588 case → DDR/BL31 blob 与
+# u-boot 打包路径全错）；BOOT_SCENARIO 与框架 rk3588 vendor 默认一致
+BOOT_SOC="rk3588"
+BOOT_SCENARIO="spl-blobs"
+
 BOOTCONFIG="dawei_ai_m5_defconfig"
 BOOT_FDT_FILE="rockchip/rk3588s-dawei-ai-m5.dtb"
 
