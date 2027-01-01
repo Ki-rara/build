@@ -8,7 +8,12 @@
 
 BOARDFAMILY="rk35xx"
 BOARD_NAME="dawei ai m5"
+BOARD_VENDOR="dawei"
 BOARD_MAINTAINER="Ki-rara"
+INTRODUCED="2026"
+
+# 板支持的内核分支（框架 config-prepare 校验必填；本板仅 vendor=6.1 rkr7.2）
+KERNEL_TARGET="vendor"
 
 # --- 内核/U-Boot：走个人 fork 的适配分支，不侵入上游 ---
 # 注意：family(rk35xx.conf/rockchip_vendor_common.inc) 在 board 之后加载且会
