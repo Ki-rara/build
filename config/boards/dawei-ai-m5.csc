@@ -22,8 +22,16 @@ BOOT_FDT_FILE="rockchip/rk3588s-dawei-ai-m5.dtb"
 
 SERIALCON="ttyFIQ0"
 
+# --- 分区布局：双分区（独立 /boot 512MB ext4 + 根分区 ext4，不用 btrfs）---
+BOOTSIZE=512
+BOOTFS=ext4
+ROOTFS_TYPE=ext4
+
 # LPDDR4X 8GB + eMMC(8bit HS400es) + microSD
 FIXED_IMAGE_SIZE="" # 使用默认（eMMC 根分区自动扩展）
 
-# 桌面默认由 Actions 入参决定（RELEASE/DESKTOP_ENVIRONMENT/BUILD_MINIMAL），
-# 本文件不锁定桌面参数，保持 CLI 构建亦可
+# 镜像内只保留本板 DTB（vendor 树全量 dtb 裁剪）：
+# 由 userpatches/customize-image.sh 在 chroot 阶段执行裁剪
+#
+# 内核/头文件/DTB 的 deb 包（linux-image/linux-headers/linux-dtb-*-rk35xx-vendor）
+# 由 Armbian 框架默认产出至 output/debs/，build-armbian workflow 会一并发版
