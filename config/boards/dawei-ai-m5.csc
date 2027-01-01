@@ -15,6 +15,11 @@ INTRODUCED="2026"
 # 板支持的内核分支（框架 config-prepare 校验必填；本板仅 vendor=6.1 rkr7.2）
 KERNEL_TARGET="vendor"
 
+# ccache 编译缓存（须在 board 级声明：框架 docker run 的 env 白名单不转发
+# ENABLE_EXTENSIONS，宿主 env 前缀传法容器内失效——官方 board 同款先例 kickpi；
+# CCACHE_DIR 由框架自动指向挂载目录 cache/ccache，供 CI actions/cache 持久化）
+ENABLE_EXTENSIONS="ccache"
+
 # --- 内核/U-Boot：走个人 fork 的适配分支，不侵入上游 ---
 # 注意：family(rk35xx.conf/rockchip_vendor_common.inc) 在 board 之后加载且会
 # 无条件覆盖 KERNELSOURCE/KERNELBRANCH/BOOTSOURCE/BOOTBRANCH，
