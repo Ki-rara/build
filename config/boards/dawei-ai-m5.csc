@@ -40,6 +40,13 @@ BOOT_SCENARIO="spl-blobs"
 BOOTCONFIG="dawei_ai_m5_defconfig"
 BOOT_FDT_FILE="rockchip/rk3588s-dawei-ai-m5.dtb"
 
+# R21锛欴DR blob 瀵归綈鍘熷巶 v1.18锛堝師鍘?head-rescue.img 鐨?idbloader 涓?DDR blob
+# 涓?rkbin v1.18 瀹屾暣瀛楄妭鍖归厤瀹炴祴锛夈€傛鏋?rk3588 榛樿 v1.20_20250926 鍦ㄦ湰鏉?
+# TF 鍗″紩瀵煎満鏅?DDR 璁粌澶辫触 鈫?SPL 闃舵榛戝睆锛堝鐓у疄楠岋細鍘熷巶 idbloader 鑳藉紩瀵笺€?
+# v1.0.0 闀滃儚榛戝睆锛屽紩瀵奸摼鍞竴瀹為敜宸紓鍗?DDR 鐗堟湰锛夈€傛満鍒讹細
+# rockchip64_common.inc rk3588 case 涓烘潯浠堕粯璁わ紙${DDR_BLOB:-...}锛夛紝csc 鍊间紭鍏?
+DDR_BLOB="rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin"
+
 SERIALCON="ttyFIQ0"
 
 # --- 鍒嗗尯甯冨眬锛欸PT 鍙屽垎鍖猴紙鐙珛 /boot fat + 鏍瑰垎鍖?ext4锛?--
